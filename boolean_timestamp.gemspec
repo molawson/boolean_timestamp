@@ -1,12 +1,10 @@
-lib = File.expand_path("../lib", __FILE__)
-$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
-require "boolean_timestamp/version"
+require_relative "lib/boolean_timestamp/version"
 
 Gem::Specification.new do |spec|
   spec.name = "boolean_timestamp"
   spec.version = BooleanTimestamp::VERSION
   spec.authors = ["Mo Lawson"]
-  spec.email = ["moklawson@gmail.com"]
+  spec.email = ["mo@molawson.com"]
 
   spec.summary = "The precision of a timestamp column with the API of a boolean column"
   spec.description = "True/False fields have a great simplicity about them, and many times
@@ -17,21 +15,13 @@ Gem::Specification.new do |spec|
   beginning and adds very little code to your app."
   spec.homepage = "https://github.com/molawson/boolean_timestamp"
   spec.license = "MIT"
-  spec.metadata = {
-    "homepage_uri" => "https://github.com/molawson/boolean_timestamp",
-    "changelog_uri" => "https://github.com/molawson/boolean_timestamp/blob/main/CHANGELOG.md",
-    "source_code_uri" => "https://github.com/molawson/boolean_timestamp",
-    "bug_tracker_uri" => "https://github.com/molawson/boolean_timestamp/issues"
-  }
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
+  spec.metadata["bug_tracker_uri"] = "#{spec.homepage}/issues"
+  spec.metadata["rubygems_mfa_required"] = "true"
   spec.required_ruby_version = Gem::Requirement.new(">= 2.5.0")
 
-  # Specify which files should be added to the gem when it is released.
-  # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
-  spec.files = Dir.chdir(File.expand_path("..", __FILE__)) do
-    `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features)/}) }
-  end
-  spec.bindir = "exe"
-  spec.executables = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
+  spec.files = `git ls-files -z -- lib CHANGELOG.md LICENSE.txt README.md`.split("\x0")
   spec.require_paths = ["lib"]
 
   spec.add_dependency "activerecord", ">= 5.2.0"

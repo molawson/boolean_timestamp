@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Changed
+- Package only runtime files and docs in the gem
 
 ## [1.1.0] - 2022-02-25
 ### Added

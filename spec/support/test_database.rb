@@ -49,10 +49,10 @@ class TestDatabase
 
   def tasks
     @tasks ||= case adapter
-               when "mysql"
-                 ActiveRecord::Tasks::MySQLDatabaseTasks.new(config)
-               when "postgres"
-                 ActiveRecord::Tasks::PostgreSQLDatabaseTasks.new(config)
+    when "mysql"
+      ActiveRecord::Tasks::MySQLDatabaseTasks.new(config)
+    when "postgres"
+      ActiveRecord::Tasks::PostgreSQLDatabaseTasks.new(config)
     end
   end
 

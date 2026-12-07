@@ -22,6 +22,7 @@ RSpec.describe BooleanTimestamp do
       klass = Class.new(ActiveRecord::Base) do
         self.table_name = "articles"
         include BooleanTimestamp
+
         boolean_timestamp :published
       end
       expect(klass.new(published_at: Time.now + 100).published?).to be false

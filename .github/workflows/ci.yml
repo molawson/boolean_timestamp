@@ -43,7 +43,7 @@ jobs:
           sudo sed -i s/peer/trust/g /etc/postgresql/*/main/pg_hba.conf
           sudo systemctl start postgresql.service
           sudo systemctl start mysql.service
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Set up Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
         with:
@@ -54,7 +54,7 @@ jobs:
   Standard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:

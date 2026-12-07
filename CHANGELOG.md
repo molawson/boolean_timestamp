@@ -1,8 +1,17 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Support for Rails 7.2, 8.0, and 8.1
+- Support for Ruby 3.2, 3.3, 3.4, and 4.0
+
 ### Changed
 - Package only runtime files and docs in the gem
+- Stop testing against Rails < 7.2 and Ruby < 3.2, which remain allowed by the gemspec
+
+### Deprecated
+- Support for Rails < 8.1
+- Support for Ruby < 3.3
 
 ## [1.1.0] - 2022-02-25
 ### Added

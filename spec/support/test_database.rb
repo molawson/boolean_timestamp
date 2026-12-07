@@ -21,12 +21,6 @@ DB_CONFIG = {
   }
 }.freeze
 
-DB_ALREADY_EXISTS_ERROR = if ActiveRecord.const_defined?(:DatabaseAlreadyExists)
-  ActiveRecord::DatabaseAlreadyExists
-else
-  ActiveRecord::Tasks::DatabaseAlreadyExists
-end
-
 class TestDatabase
   def initialize(adapter)
     @adapter = adapter.to_s
@@ -46,14 +40,11 @@ class TestDatabase
   attr_reader :adapter
 
   def config
-    @config ||= begin
-      config_hash = DB_CONFIG.fetch(adapter)
-      if ActiveRecord.version >= Gem::Version.new("6.1.0")
-        ActiveRecord::DatabaseConfigurations::HashConfig.new("default_env", "primary", config_hash)
-      else
-        config_hash
-      end
-    end
+    @config ||= ActiveRecord::DatabaseConfigurations::HashConfig.new(
+      "default_env",
+      "primary",
+      DB_CONFIG.fetch(adapter)
+    )
   end
 
   def tasks
@@ -81,7 +72,7 @@ class TestDatabase
     return unless tasks
 
     tasks.create
-  rescue DB_ALREADY_EXISTS_ERROR
+  rescue ActiveRecord::DatabaseAlreadyExists
     tasks.drop
     tasks.create
   end

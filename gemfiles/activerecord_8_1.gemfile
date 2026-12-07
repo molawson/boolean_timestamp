@@ -10,7 +10,7 @@ gem "rspec", "~> 3.0"
 gem "sqlite3"
 gem "standard", "~> 1.0"
 gem "timecop"
-gem "activerecord", "~> 6.1.2"
+gem "activerecord", "~> 8.1.0"
 
 group :test do
   gem "simplecov", require: false
